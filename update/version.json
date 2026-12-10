@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
+  "versionCode": 11,
+  "versionName": "2.0",
   "apk": "https://raw.githubusercontent.com/1979mark/sendungen-app/main/update/Sendungen.apk",
-  "hinweis": "Mitteilungen, Akku-Freigabe, zuverlässiger Abruf im Hintergrund."
+  "hinweis": "MMC-Grün und eigenes Symbol, zugestellte Sendungen verschwinden nach 2 Tagen, jede Benachrichtigung nur noch einmal."
 }
