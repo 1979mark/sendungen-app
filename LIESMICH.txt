@@ -1,3 +1,10 @@
+VERSION 2.0 (10.12.2026)
+- Farben wie die anderen MMC-Apps (MMC-Grün), eigenes App-Symbol (grüne Kachel mit Paket)
+- Zugestellte oder stornierte Sendungen verschwinden 2 Tage nach der Zustellung automatisch
+- Jede Benachrichtigung kommt pro Sendung und Status nur noch einmal
+Bauen: Android Studio > Projekt "Android-App" öffnen > Build > Build APK(s).
+Die APK liegt dann in Android-App\app\build\outputs\apk\debug\app-debug.apk
+
 SENDUNGEN - ANDROID-APP - LIESMICH
 ==================================
 
