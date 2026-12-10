@@ -61,6 +61,12 @@ object Abgleich {
                 Einstellungen.prefs(c).edit().putLong("zuletzt", System.currentTimeMillis()).apply()
             }
             try {
+                val weg = db.aufraeumen(2)
+                if (weg > 0) Protokoll.schreib("$weg zugestellte Sendung(en) älter als 2 Tage entfernt")
+            } catch (e: Throwable) {
+                Protokoll.fehler("Aufräumen", e)
+            }
+            try {
                 Hinweise.melden(c, vorher, db)
             } catch (e: Throwable) {
                 Protokoll.fehler("Mitteilungen", e)

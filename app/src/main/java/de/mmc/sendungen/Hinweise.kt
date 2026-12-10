@@ -154,6 +154,7 @@ object Hinweise {
         if (!Einstellungen.prefs(c).getBoolean("mitteilungen", true)) return
         if (!mitteilungenErlaubt(c)) return
         val meldungen = mutableListOf<Pair<Sendung, String>>()
+        val gemeldet = (Einstellungen.prefs(c).getString("gemeldet", "") ?: "").split("\n").filter { it.isNotBlank() }.toMutableList()
         for (s in db.zusammengefasst()) {
             if (Einstellungen.istAusgeblendet(c, s)) continue
             val alt = vorher[schluessel(s)]
@@ -168,8 +169,13 @@ object Hinweise {
                 s.status == Status.ZUGESTELLT -> "Wurde zugestellt"
                 else -> null
             } ?: continue
+            // Jede Meldung (Paket + Stand) nur ein einziges Mal, auch wenn der Stand hin und her springt
+            val marke = "${schluessel(s)}|${s.status}"
+            if (marke in gemeldet) continue
+            gemeldet += marke
             meldungen += s to text
         }
+        merkeGemeldet(c, gemeldet)
         if (meldungen.isEmpty()) return
         kanaeleAnlegen(c)
         val nm = NotificationManagerCompat.from(c)
@@ -211,6 +217,11 @@ object Hinweise {
         } catch (e: SecurityException) {
             Protokoll.schreib("Mitteilung nicht erlaubt: ${e.message}")
         }
+    }
+
+    /** Merkt sich die zuletzt gemeldeten Stände (höchstens 400, die ältesten fallen heraus). */
+    private fun merkeGemeldet(c: Context, liste: List<String>) {
+        Einstellungen.prefs(c).edit().putString("gemeldet", liste.takeLast(400).joinToString("\n")).apply()
     }
 
     /** Probe-Mitteilung aus den Einstellungen. */

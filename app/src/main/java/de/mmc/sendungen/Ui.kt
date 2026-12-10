@@ -43,7 +43,7 @@ fun Context.palette(): Palette {
             text = 0xFFFFFFFF.toInt(),
             text2 = 0xFF98989F.toInt(),
             trenner = 0xFF38383A.toInt(),
-            akzent = 0xFF0A84FF.toInt(),
+            akzent = 0xFF7FC31B.toInt(),   // MMC-Grün wie in den anderen Apps
             rot = 0xFFFF453A.toInt(),
             gruen = 0xFF30D158.toInt(),
             orange = 0xFFFF9F0A.toInt(),
@@ -57,7 +57,7 @@ fun Context.palette(): Palette {
             text = 0xFF000000.toInt(),
             text2 = 0xFF6C6C70.toInt(),
             trenner = 0xFFC6C6C8.toInt(),
-            akzent = 0xFF007AFF.toInt(),
+            akzent = 0xFF4E8A0B.toInt(),   // dunkleres MMC-Grün, auf Weiß gut lesbar
             rot = 0xFFD70015.toInt(),
             gruen = 0xFF248A3D.toInt(),
             orange = 0xFFC93400.toInt(),
@@ -100,10 +100,10 @@ fun Context.text(
 
 /** Gefüllter Hauptknopf, 52 dp hoch, volle Breite. */
 fun Context.hauptknopf(beschriftung: String, p: Palette, aktion: () -> Unit): TextView =
-    text(beschriftung, 17f, 0xFFFFFFFF.toInt(), SCHRIFT_FETT).apply {
+    text(beschriftung, 17f, 0xFF0F1411.toInt(), SCHRIFT_FETT).apply {
         gravity = Gravity.CENTER
         minHeight = dp(52)
-        background = tippbar(p.akzent, 14, 0x40FFFFFF)
+        background = tippbar(0xFF7FC31B.toInt(), 14, 0x40FFFFFF)
         isClickable = true
         isFocusable = true
         setOnClickListener { aktion() }

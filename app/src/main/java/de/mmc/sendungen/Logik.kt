@@ -794,10 +794,32 @@ class SendungDb(val ctx: Context) : SQLiteOpenHelper(ctx, "sendungen.db", null, 
             )
         }
 
+    /**
+     * Zugestellte und stornierte Sendungen werden 2 Tage nach der Zustellung endgültig entfernt
+     * und gemerkt, damit sie bei späteren Abrufen (alte Mails) nicht wiederkommen und keine
+     * Mitteilungen mehr auslösen. Gibt die Anzahl entfernter Sendungen zurück.
+     */
+    fun aufraeumen(tage: Int = 2): Int {
+        val grenze = SimpleDateFormat("yyyy-MM-dd", Locale.GERMANY).format(
+            Calendar.getInstance().apply { add(Calendar.DAY_OF_MONTH, -tage) }.time
+        )
+        var n = 0
+        for (s in zusammengefasst()) {
+            val erledigt = s.status == Status.ZUGESTELLT || s.status == Status.STORNIERT
+            val tag = s.statusZeit.take(10)
+            if (erledigt && tag.isNotEmpty() && tag < grenze) {
+                entfernen(s)
+                writableDatabase.delete("ereignisse", "anbieter = ? AND nummer = ?", arrayOf(s.anbieter, s.nummer))
+                n++
+            }
+        }
+        return n
+    }
+
     fun aufgeteilt(): Pair<List<Sendung>, List<Sendung>> {
         val alle = zusammengefasst().filter { it.status != Status.STORNIERT }
         val grenze = SimpleDateFormat("yyyy-MM-dd", Locale.GERMANY).format(
-            Calendar.getInstance().apply { add(Calendar.DAY_OF_MONTH, -14) }.time
+            Calendar.getInstance().apply { add(Calendar.DAY_OF_MONTH, -2) }.time
         )
         // Ohne Neuigkeit seit 10 Tagen gilt eine Sendung als erledigt
         val veraltet = SimpleDateFormat("yyyy-MM-dd", Locale.GERMANY).format(

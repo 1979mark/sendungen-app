@@ -1,26 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- App-Symbol: blaues Feld mit weißem Paket -->
+<!-- App-Symbol im MMC-Stil: grüne Kachel (#7fc31b) mit dunklem Paket als Linienzeichnung (#0f1411) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#007AFF"
+        android:fillColor="#7FC31B"
         android:pathData="M24,0H84A24,24 0,0 1,108 24V84A24,24 0,0 1,84 108H24A24,24 0,0 1,0 84V24A24,24 0,0 1,24 0Z" />
+    <!-- Paket (Würfel) -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,26L80,39L80,69L54,82L28,69L28,39Z" />
-    <path
-        android:strokeColor="#007AFF"
-        android:strokeWidth="3.5"
+        android:strokeColor="#0F1411"
+        android:strokeWidth="5"
         android:strokeLineJoin="round"
         android:fillColor="#00000000"
-        android:pathData="M28,39L54,52L80,39M54,52L54,82" />
+        android:pathData="M54,24L82,38L82,70L54,84L26,70L26,38Z" />
     <path
-        android:strokeColor="#007AFF"
-        android:strokeWidth="3.5"
+        android:strokeColor="#0F1411"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M26,38L54,52L82,38M54,52L54,84" />
+    <!-- Klebeband -->
+    <path
+        android:strokeColor="#0F1411"
+        android:strokeWidth="5"
         android:strokeLineCap="round"
         android:fillColor="#00000000"
-        android:pathData="M41,32.5L67,45.5" />
+        android:pathData="M40,31L68,45L68,57" />
 </vector>
